@@ -21,6 +21,7 @@
   <script src="https://images.patolojiatlasi.com/openseadragon/openseadragon.min.js"></script>
   <script src="./openseadragon/openseadragon.min.js"></script>
   <script src="./openseadragon/openseadragon-scalebar.js"></script>
+  <script src="./openseadragon/osd-keyboard-nav.js"></script>
 
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -197,6 +198,15 @@
       <button data-rot="right" data-step="90" title="+90°">&#8635;</button>
       <button id="flip-right-h" title="Flip horizontal">&#8596;</button>
       <button id="flip-right-v" title="Flip vertical">&#8597;</button>
+    </div>
+    <div class="ctrl-separator"></div>
+    <div class="ctrl-group">
+      <label>Pan:</label>
+      <input type="range" id="f-pan" min="1" max="10" value="5" style="width:60px;accent-color:#fff;cursor:pointer" title="Keyboard pan speed">
+      <span style="font-size:12px;color:#aaa;min-width:14px" id="v-pan">5</span>
+      <label>Zoom:</label>
+      <input type="range" id="f-zmspd" min="1" max="10" value="5" style="width:60px;accent-color:#fff;cursor:pointer" title="Keyboard zoom speed">
+      <span style="font-size:12px;color:#aaa;min-width:14px" id="v-zmspd">5</span>
     </div>
   </div>
 
@@ -623,13 +633,17 @@
       getActiveViewer().viewport.zoomBy(1.01);
     });
 
-    // --- Keyboard zoom (Z/X) ---
-    document.addEventListener('keydown', function (event) {
-      if (event.keyCode === 90) {
-        viewerLeft.viewport.zoomBy(1.2);
-      } else if (event.keyCode === 88) {
-        viewerLeft.viewport.zoomBy(0.8);
-      }
+    // ---- Keyboard navigation (WASD/arrows pan + Z/X zoom) ----
+    // Targets left viewer; sync handler propagates to right viewer.
+    var kbNav = OSDKeyboardNav(viewerLeft);
+
+    document.getElementById('f-pan').addEventListener('input', function () {
+      kbNav.panStep = this.value * 0.0005;
+      document.getElementById('v-pan').textContent = this.value;
+    });
+    document.getElementById('f-zmspd').addEventListener('input', function () {
+      kbNav.zoomFactor = 1 + this.value * 0.002;
+      document.getElementById('v-zmspd').textContent = this.value;
     });
 
   </script>
