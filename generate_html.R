@@ -36,7 +36,7 @@ html_text <- function(TemplateTR, TemplateEN, stain, dzi_info) {
   <script type="text/javascript">
     var viewer = OpenSeadragon({
       id: "openseadragon1",
-      prefixUrl: "./openseadragon/images/",
+      prefixUrl: "https://images.patolojiatlasi.com/openseadragon/images/",
       showHomeControl: false,
       showRotationControl: true,
       showNavigator: true,
