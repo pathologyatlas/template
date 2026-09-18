@@ -296,6 +296,16 @@
             });
 
 
+            // The three handlers below are hand-coded per-slide "jump to this
+            // spot" buttons (hardcoded pixel centers + a fixed zoom level via
+            // imageToViewportCoordinates + zoomTo). They are the ancestor of
+            // the data-driven click-to-zoom feature in
+            // openseadragon/osd-regions.js, which reads region bounding boxes
+            // from a <stain>.regions.json sidecar and uses fitBounds() (not
+            // zoomTo+panTo) so the whole region is framed rather than just
+            // centered at a fixed zoom. Left in place; osd-regions.js is the
+            // replacement to reach for on any page that wants more than three
+            // fixed buttons wired by hand.
             $('#featureButton1').click(function () {
                 var overlayCenter = new OpenSeadragon.Point(6800, 9000);
                 var zoomLevel = 4; // Adjust as necessary

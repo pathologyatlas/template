@@ -23,6 +23,7 @@
   <script src="./openseadragon/openseadragon-scalebar.js"></script>
   <script src="./openseadragon/osd-middle-pan.js"></script>
   <script src="./openseadragon/osd-keyboard-nav.js"></script>
+  <script src="./openseadragon/osd-regions.js"></script>
 
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -590,6 +591,13 @@
       kbNav.zoomFactor = 1 + this.value * 0.002;
       document.getElementById('v-zmspd').textContent = this.value;
     });
+
+    // ---- Region click-to-zoom panel (openseadragon/osd-regions.js) ----
+    // Silently no-ops if this slide has no <stain>.regions.json (most won't).
+    // This page has no URL-hash convention of its own (unlike the gastritis
+    // instance's HE.html), so the plugin's own deep-link handling of a bare
+    // '#...&r=<id>' term is the only hash behaviour in effect here.
+    var regionsPanel = OSDRegions(viewer, { lang: 'tr' });
 
   </script>
 </body>
