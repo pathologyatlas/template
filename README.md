@@ -3,6 +3,13 @@
 
 **template for pathology atlas repositories**
 
+Completed RGB microscope mosaics can also be prepared with the local sibling
+Pathology Atlas Pipeline checkout's `import_stitched_tiff.py`; usage and evidence
+are in its `docs/slideprep-atlas-integration.md`. Copy the generated `.dzi`, matching `_files` directory (including
+`vips-properties.xml`), and `.import.json` into the case. Keep the original TIFF
+separately, and check colour, seams, and physical calibration in QuPath before
+publishing. The import performs no stitching or inpainting.
+
 
 {{< include ./_subchapters/_template.qmd >}}
 
