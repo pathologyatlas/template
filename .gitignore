@@ -38,3 +38,6 @@ remove_files_2.sh
 remove_files_3.sh
 build
 dist
+
+# Local assistant settings (hold machine paths)
+.claude/

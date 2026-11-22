@@ -33,7 +33,13 @@ update html file heading:
 
 ```zsh
 
-vips dzsave HE.svs HE
+vips dzsave HE.svs HE --keep=none
+
+# dzsave copies scanner model, serial and software, scan and conversion dates
+# and the scanner's file name into HE_files/vips-properties.xml. Reduce it to
+# image size and resolution, then confirm the folder is safe to publish:
+python3 sanitize_sidecar.py
+python3 sanitize_sidecar.py --check
 
 ```
 

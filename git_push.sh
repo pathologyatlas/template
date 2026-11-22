@@ -28,6 +28,19 @@
 # mapfile -t files < <(git ls-files)
 
 
+# Refuse to publish a vips-properties.xml that still holds scanner metadata
+# (serial, scan date, scanner file name). `vips dzsave` writes it that way.
+if [ -f sanitize_sidecar.py ]; then
+  if ! python3 sanitize_sidecar.py --check; then
+    echo "Push aborted: run 'python3 sanitize_sidecar.py' and start again."
+    exit 1
+  fi
+elif grep -lqE '<name>(aperio|openslide|tiff|hamamatsu|leica|mirax|ventana|philips)\.' ./*_files/vips-properties.xml 2>/dev/null; then
+  echo "Push aborted: vips-properties.xml holds scanner metadata and sanitize_sidecar.py is missing."
+  echo "Copy sanitize_sidecar.py from the template repository, run it, and start again."
+  exit 1
+fi
+
 # Get all tracked files
 IFS=$'\n' read -d '' -r -a tracked_files < <(git ls-files)
 

@@ -3,6 +3,8 @@ import subprocess
 import tkinter as tk
 from tkinter import filedialog, messagebox
 
+import sanitize_sidecar
+
 def convert_svs_to_dzi():
     # Open file dialog to select SVS files
     file_paths = filedialog.askopenfilenames(
@@ -24,10 +26,21 @@ def convert_svs_to_dzi():
 
         # Run the VIPS command
         try:
-            subprocess.run(["vips", "dzsave", file_path, output_path], check=True)
+            # Only pixels, scale and geometry are published. Tiles get a colour
+            # profile only when it is small; a scanner's own profile is megabytes.
+            keep, _ = sanitize_sidecar.dzsave_keep(file_path)
+            subprocess.run(["vips", "dzsave", file_path, output_path, f"--keep={keep}"], check=True)
+            # dzsave copies scanner model, serial and software, scan and conversion
+            # dates, and the scanner's file name into this sidecar; keep geometry only.
+            sanitize_sidecar.sanitize_file(output_path + "_files/vips-properties.xml")
             # messagebox.showinfo("Success", f"Converted {filename}.svs to DZI format.")
         except subprocess.CalledProcessError as e:
             messagebox.showerror("Error", f"Failed to convert {filename}.svs: {str(e)}")
+        except (OSError, ValueError) as e:
+            messagebox.showerror(
+                "Error",
+                f"Converted {filename}.svs but could not strip scanner metadata from "
+                f"its vips-properties.xml: {str(e)}\nDo not publish it until this is fixed.")
 
 # Create the main window
 root = tk.Tk()
