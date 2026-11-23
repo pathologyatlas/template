@@ -497,8 +497,11 @@ see [make-html-WSI](https://github.com/pathologyatlas/make-html-WSI) for more in
 
 ```zsh
 
-vips dzsave HE.svs HE --keep=none
+vips dzsave "HE.svs[rgb]" HE --tile-size=254 --overlap=1 --depth=onepixel --suffix=.jpeg --keep=none
 
+# [rgb] decodes OpenSlide as 3-band RGB without an unused alpha channel.
+# --keep=none strips scanner metadata and multi-MB scanner ICC profiles
+# (use --keep=icc only when an embedded profile is 64 KB or smaller).
 # dzsave copies scanner model, serial and software, scan and conversion dates
 # and the scanner's file name into HE_files/vips-properties.xml. Reduce it to
 # image size and resolution, then confirm the folder is safe to publish:

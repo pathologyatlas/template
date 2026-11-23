@@ -135,20 +135,59 @@ def profile_bytes(header_text):
     return int(match.group(1)) if match else 0
 
 
+def is_openslide(header_text):
+    """True when `vipsheader -a` reports libvips' OpenSlide loader."""
+    return bool(re.search(r"^vips-loader:\s*openslideload\b", header_text, re.MULTILINE))
+
+
+def _vipsheader(source):
+    """Return `vipsheader -a` output for ``source``, or None if unreadable."""
+    try:
+        return subprocess.run(["vipsheader", "-a", str(source)],
+                              capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def dzsave_options(source):
+    """Return ``(source_arg, keep, profile_size)`` for a `vips dzsave` call.
+
+    - ``source_arg`` appends ``[rgb]`` when ``source`` is decoded by OpenSlide
+      so libvips reads 3-band RGB directly instead of 4-band RGBA (TIFF and
+      other loaders do not accept ``[rgb]``).
+    - ``keep`` is ``"icc"`` only when an embedded ICC profile is present and at
+      most ``ICC_EMBED_LIMIT`` bytes, and ``"none"`` otherwise (no profile,
+      multi-MB scanner profile, or unreadable source).
+    """
+    source_str = str(source)
+    header = _vipsheader(source_str)
+    if header is None:
+        return source_str, "none", 0
+    size = profile_bytes(header)
+    keep = "icc" if 0 < size <= ICC_EMBED_LIMIT else "none"
+    if is_openslide(header) and not re.search(r"\[[^/\\]+\]$", source_str):
+        source_arg = f"{source_str}[rgb]"
+    else:
+        source_arg = source_str
+    return source_arg, keep, size
+
+
 def dzsave_keep(source):
     """Value for `vips dzsave --keep=` when converting ``source``.
 
-    Returns ("icc", size) to carry the colour profile into the tiles, or
-    ("none", size) when the profile is too large to repeat per tile or the
-    file could not be inspected. Nothing but a profile is ever kept.
+    Returns ("icc", size) to carry a small embedded colour profile into the
+    tiles, or ("none", size) when there is no profile, when the profile is too
+    large to repeat per tile, or when the file could not be inspected. Nothing
+    but a profile is ever kept.
     """
-    try:
-        header = subprocess.run(["vipsheader", "-a", str(source)],
-                                capture_output=True, text=True, check=True).stdout
-    except (OSError, subprocess.CalledProcessError):
-        return "none", 0
-    size = profile_bytes(header)
-    return ("none" if size > ICC_EMBED_LIMIT else "icc"), size
+    _, keep, size = dzsave_options(source)
+    return keep, size
+
+
+def dzsave_source(source):
+    """Input argument for `vips dzsave` (appends ``[rgb]`` for OpenSlide slides)."""
+    source_arg, _, _ = dzsave_options(source)
+    return source_arg
 
 
 # JPEG segments that only describe how to decode or colour-manage the pixels.
@@ -242,7 +281,8 @@ def main(argv=None):
         print("Run `python3 sanitize_sidecar.py` to strip scanner metadata before publishing.")
     if unclean_tiles:
         print("Tiles with embedded metadata cannot be cleaned in place: convert the slide again "
-              "with `vips dzsave ... --keep=icc` (colour profile only).")
+              "with `vips dzsave ... --keep=none` (or `--keep=icc` only when the colour profile "
+              "is 64 KB or smaller).")
     return 1 if failed or unclean_sidecar or unclean_tiles else 0
 
 

@@ -26,13 +26,23 @@ def convert_svs_to_dzi():
 
         # Run the VIPS command
         try:
-            # Only pixels, scale and geometry are published. Tiles get a colour
-            # profile only when it is small; a scanner's own profile is megabytes.
-            keep, _ = sanitize_sidecar.dzsave_keep(file_path)
-            subprocess.run(["vips", "dzsave", file_path, output_path, f"--keep={keep}"], check=True)
+            # Only pixels, scale and geometry are published. OpenSlide slides
+            # decode as 3-band RGB ([rgb]), and tiles get a colour profile only
+            # when it is 64 KB or smaller (scanner profiles are megabytes).
+            source_arg, keep, _ = sanitize_sidecar.dzsave_options(file_path)
+            subprocess.run(
+                [
+                    "vips", "dzsave", source_arg, output_path,
+                    "--tile-size=254", "--overlap=1", "--depth=onepixel",
+                    "--suffix=.jpeg", f"--keep={keep}",
+                ],
+                check=True,
+            )
             # dzsave copies scanner model, serial and software, scan and conversion
             # dates, and the scanner's file name into this sidecar; keep geometry only.
-            sanitize_sidecar.sanitize_file(output_path + "_files/vips-properties.xml")
+            sidecar = output_path + "_files/vips-properties.xml"
+            if os.path.exists(sidecar):
+                sanitize_sidecar.sanitize_file(sidecar)
             # messagebox.showinfo("Success", f"Converted {filename}.svs to DZI format.")
         except subprocess.CalledProcessError as e:
             messagebox.showerror("Error", f"Failed to convert {filename}.svs: {str(e)}")
