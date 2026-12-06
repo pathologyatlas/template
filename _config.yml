@@ -1,7 +1,16 @@
 title: Digital Pathology Case Template
 description: Publish virtual microscopy cases with OpenSeadragon and Deep Zoom whole-slide images.
 lang: en
+# Absolute URL and path of this site. Without them jekyll-seo-tag writes http:// canonical and og:url values.
+# For a new case repository set baseurl to "/<repository-name>".
+url: https://images.patolojiatlasi.com
+baseurl: /template
+author:
+  name: Serdar Balcı
+logo: https://images.patolojiatlasi.com/img/android-chrome-512x512.png
 remote_theme: pages-themes/cayman@v0.2.0
 plugins:
 - jekyll-remote-theme
+- jekyll-seo-tag
+- jekyll-sitemap
 show_downloads: true

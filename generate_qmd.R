@@ -503,7 +503,7 @@ vips dzsave "HE.svs[rgb]" HE --tile-size=254 --overlap=1 --depth=onepixel --suff
 # --keep=none strips scanner metadata and multi-MB scanner ICC profiles
 # (use --keep=icc only when an embedded profile is 64 KB or smaller).
 # dzsave copies scanner model, serial and software, scan and conversion dates
-# and the scanner's file name into HE_files/vips-properties.xml. Reduce it to
+# and the file name given by the scanner into HE_files/vips-properties.xml. Reduce it to
 # image size and resolution, then confirm the folder is safe to publish:
 python3 sanitize_sidecar.py
 python3 sanitize_sidecar.py --check
@@ -529,10 +529,11 @@ update html file to match .dzi file
 
 head_string <- '
 
-update html file heading:
-<title>{{TemplateEN}} {{TemplateTR}}</title>
+update html file heading (give every viewer page its own title and description, and a canonical link to its final public URL):
+<title>{{TemplateEN}} | stain name | Whole-Slide Image</title>
 <meta name="keywords" content="{{TemplateEN}}, {{TemplateTR}}, patoloji, atlas, pathology, whole slide image, virtual microscopy, virtual microscope, sanal mikroskop">
-<meta name="description" content="{{TemplateEN}} {{TemplateTR}}">
+<meta name="description" content="One sentence about this slide and stain.">
+<link rel="canonical" href="https://images.patolojiatlasi.com/{{template}}/stain.html">
 
 '
 

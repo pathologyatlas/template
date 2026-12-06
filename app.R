@@ -171,7 +171,8 @@ server <- function(input, output) {
       TemplateTR = input$TemplateTR,
       TemplateEN = input$TemplateEN,
       stain = stains,
-      dzi_info = dzi_info_list
+      dzi_info = dzi_info_list,
+      template = input$template
     )
   })
 
@@ -287,7 +288,8 @@ observeEvent(input$dzi_files, {
       TemplateTR = input$TemplateTR,
       TemplateEN = input$TemplateEN,
       stain = stains,
-      dzi_info = dzi_info_list
+      dzi_info = dzi_info_list,
+      template = input$template
     )
   })
 
