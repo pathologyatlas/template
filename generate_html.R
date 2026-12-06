@@ -1,12 +1,10 @@
 html_text <- function(TemplateTR, TemplateEN, stain, dzi_info) {
-  html_string <- '<html> <!-- do not use <!DOCTYPE html> -->
+  html_string <- '<html lang="en"> <!-- do not use <!DOCTYPE html> -->
 
 <head>
 
-  <title>{{TemplateEN}} {{TemplateTR}}</title>
-  <meta name="keywords" content="{{TemplateEN}}, {{TemplateTR}}, patoloji, atlas, pathology, whole slide image, virtual microscopy, virtual microscope, sanal mikroskop">
-
-  <meta name="description" content="{{TemplateEN}} {{TemplateTR}}">
+  <title>{{case_name}} | {{stain}} Whole-Slide Image</title>
+  <meta name="description" content="Explore the {{stain}} whole-slide image for {{case_name}} in a browser-based virtual microscope.">
 
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -140,11 +138,12 @@ html_text <- function(TemplateTR, TemplateEN, stain, dzi_info) {
 
 '
 
+  case_name <- trimws(TemplateEN)
+  if (!nzchar(case_name)) case_name <- trimws(TemplateTR)
   html_text_list <- list()
   for (s in trimws(stain)) {
     data <- list(
-      TemplateTR = TemplateTR,
-      TemplateEN = TemplateEN,
+      case_name = case_name,
       stain = s,
       width = dzi_info[[s]]$width,
       height = dzi_info[[s]]$height

@@ -1,7 +1,12 @@
-# template
+# Digital Pathology Case Template for OpenSeadragon
 
+Build a digital pathology teaching case with zoomable whole-slide images (WSI), Deep Zoom (.dzi) tiles and browser-based virtual microscopy. The template includes OpenSeadragon examples for one slide, synchronized side-by-side views and a curtain comparison.
 
-**template for pathology atlas repositories**
+A template for pathologists, educators and computational pathology developers who want to publish teaching slides. See the production [Patoloji Atlası](https://www.patolojiatlasi.com/) or [Histopathology Atlas](https://www.histopathologyatlas.com/) for assembled cases.
+
+**Türkçe:** Patoloji eğitim olguları için şablon. Tam kesit görüntülerini Deep Zoom karolarıyla yayımlayın ve OpenSeadragon ile aynı olgunun farklı boyamalarını karşılaştırın.
+
+## Preparing a case
 
 Completed RGB microscope mosaics can also be prepared with the local sibling
 Pathology Atlas Pipeline checkout's `import_stitched_tiff.py`; usage and evidence
@@ -11,25 +16,12 @@ separately, and check colour, seams, and physical calibration in QuPath before
 publishing. The import performs no stitching or inpainting.
 
 
-{{< include ./_subchapters/_template.qmd >}}
+Use the case record example below to supply the Turkish and English case titles, organ, teaching topic and published viewer URL. Give each published viewer a distinct title and description. If you add a canonical link, point it to that viewer's final public URL.
 
-
+```html
+<title>Case name | Stain | Histopathology Atlas</title>
+<meta name="description" content="Brief description of this teaching slide and stain.">
 ```
-see [make-html-WSI](https://github.com/pathologyatlas/make-html-WSI) for more information and [TODO](https://github.com/pathologyatlas/TODO) to add cases
-```
-
-```
-update html file heading:
-
-<title>TemplateEN TemplateTR</title>
-
-<meta name="keywords" content="TemplateEN, TemplateTR, patoloji, atlas, pathology, whole slide image, virtual microscopy, virtual microscope, sanal mikroskop">
-
-<meta name="description" content="TemplateEN TemplateTR">
-
-```
-
-
 
 ```zsh
 
@@ -60,10 +52,6 @@ update html file to match .dzi file
 
 
 
-
-<title>TemplateEN TemplateTR</title>
-<meta name="keywords" content="TemplateEN, TemplateTR, patoloji, atlas, pathology, whole slide image, virtual microscopy, virtual microscope, sanal mikroskop">
-<meta name="description" content="TemplateEN TemplateTR">
 
 
 
@@ -183,7 +171,7 @@ See Microscopy with viewer:
   - virtual microscopy
   - virtual microscope
   screenshot: https://www.patolojiatlasi.com/screenshots/thumbnail_template-HE1.png
-  github: https:///github.com/pathologyatlas/template
+  github: https://github.com/pathologyatlas/template
   githubpage: https://pathologyatlas.github.io/template
   youtube: https://www.youtube.com/watch?v=youtube_link
 ```
@@ -225,7 +213,7 @@ See Microscopy with viewer:
   - virtual microscopy
   - virtual microscope
   screenshot: https://www.patolojiatlasi.com/screenshots/thumbnail_template-HE2.png
-  github: https:///github.com/pathologyatlas/template
+  github: https://github.com/pathologyatlas/template
   githubpage: https://pathologyatlas.github.io/template
   youtube: https://www.youtube.com/watch?v=youtube_link
 ```

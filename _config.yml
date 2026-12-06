@@ -1,3 +1,6 @@
+title: Digital Pathology Case Template
+description: Publish virtual microscopy cases with OpenSeadragon and Deep Zoom whole-slide images.
+lang: en
 remote_theme: pages-themes/cayman@v0.2.0
 plugins:
 - jekyll-remote-theme
